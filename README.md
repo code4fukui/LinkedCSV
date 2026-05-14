@@ -1,37 +1,19 @@
 # LinkedCSV
 
-A schema of LinkedCSV extends [schema:Dataset](https://schema.org/Dataset) (This has a property contextUrl as URL for context.jsonld for CSV as a linked data file)
+> 日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
 
-[schema:Dataset](https://schema.org/Dataset) を拡張した LinkedCSV　(context.jsonld へのリンク、contextUrlプロパティを持ち、CSVファイルをLinkedDataにする)
+LinkedCSV is a schema that extends the [schema:Dataset](https://schema.org/Dataset) to represent CSV files as Linked Data.
 
-- [LinkedCSV.jsonld](LinkedCSV.jsonld)
+## Features
+- Extends the `schema:Dataset` class to represent a CSV file as Linked Data
+- Provides a `contextUrl` property to specify the URL of the `context.jsonld` file
 
-## contextUrl
+## Data / API
+The project provides a sample of using LinkedCSV to represent an event catalog as Linked Data:
 
-URL for context.jsonld for CSV as a linked data file
+- [https://code4fukui.github.io/event-japan/data-latest/event-latest.csv.jsonld](https://code4fukui.github.io/event-japan/data-latest/event-latest.csv.jsonld) (LinkedCSV)
+- [https://code4fukui.github.io/event-japan/data-latest/event-schema.jsonld](https://code4fukui.github.io/event-japan/data-latest/event-schema.jsonld) (Schema)
+- [https://code4fukui.github.io/event-japan/data-latest/event-latest.csv](https://code4fukui.github.io/event-japan/data-latest/event-latest.csv) (Data)
 
-context.jsonld へのリンク URL
-
-## web
-
-https://code4fukui.github.io/CSV/
-
-## sample
-
-ベース・レジストリ データカタログの開催予定イベントをLinkedCSVで提供するもの
-
-```json
-{
-  "@context": "https://code4fukui.github.io/LinkedCSV/LinkedCSV.jsonld",
-  "@type": "LinkedCSV:LinkedCSV",
-  "LinkedCSV:contextUrl": "event-schema.jsonld",
-  "schema:distribution": {
-    "schema:url": "event-latest.csv"
-  }
-}
-```
-
-- https://code4fukui.github.io/event-japan/data-latest/event-latest.csv.jsonld LinkedCSV(JSONLD)
-- https://code4fukui.github.io/event-japan/data-latest/event-schema.jsonld schema of CSV(JSONLD)
-- https://code4fukui.github.io/event-japan/data-latest/event-latest.csv data(CSV)
-
+## License
+MIT License — see [LICENSE](LICENSE).
